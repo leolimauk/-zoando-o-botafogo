@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Página Zoando o Botafogo — O Time do Quase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff7ed; --bg2:#ffffff; --ink:#111111; --muted:#57534e; --red:#e30613; --red-dark:#b3000f;
+  --black:#111111; --line:#e7e0d6; --card:#ffffff; --yellow:#ffc400; --star:#d6d3d1;
+  --shadow:0 10px 30px rgba(0,0,0,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c0a09; --bg2:#171412; --ink:#fafaf9; --muted:#a8a29e; --line:#292524; --card:#1c1917; --shadow:0 10px 30px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,[role="button"],select,summary{ min-height:2.75rem; }
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+/* Ticker */
+.ticker{background:var(--black);color:#fff;overflow:hidden;white-space:nowrap;border-bottom:4px solid var(--red)}
+.ticker-track{display:inline-block;padding:10px 0;animation:tick 28s linear infinite;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.82rem}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.ticker-track{animation:none}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:var(--black);color:#fff;padding:44px 0 38px}
+.hero:before{content:"★";position:absolute;right:-10px;top:-38px;font-size:220px;color:#1f1f1f;line-height:1;transform:rotate(14deg)}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 56px,#111 56px 112px)}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;padding:8px 12px;border-radius:999px}
+.badge i{width:8px;height:8px;background:#fff;border-radius:50%;display:block;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+@media (prefers-reduced-motion: reduce){.badge i{animation:none}}
+h1{font-family:Anton,Archivo,sans-serif;font-size:clamp(2.6rem,9vw,5.4rem);line-height:.95;margin:16px 0 10px;text-transform:uppercase;letter-spacing:.01em;position:relative;z-index:1}
+h1 .red{color:var(--red)}
+h1 .outline{color:transparent;-webkit-text-stroke:2px #fff}
+.lead{font-size:clamp(1.05rem,2.6vw,1.35rem);max-width:680px;color:#e7e5e4;position:relative;z-index:1}
+.lead strong{color:#fff;background:var(--red);padding:0 6px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.btn{border:0;cursor:pointer;font-weight:900;padding:12px 18px;border-radius:12px;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:active{transform:scale(.98)}
+.btn-ghost{background:#fff;color:#111;border:2px solid #fff}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.hero-note{margin-top:16px;font-size:.9rem;color:#a8a29e;position:relative;z-index:1}
+
+/* Stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-6px auto 0;position:relative;z-index:2;padding-top:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--red);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.stat b{font-family:Anton,sans-serif;font-size:2rem;display:block;line-height:1}
+.stat span{color:var(--muted);font-size:.88rem;font-weight:600}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+
+/* Sections */
+section{padding:38px 0 6px}
+.kicker{font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-size:.75rem}
+h2{font-family:Anton,sans-serif;font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.05;margin:6px 0 8px;text-transform:uppercase}
+.sub{color:var(--muted);max-width:700px;margin:0 0 18px}
+
+/* Vitrine */
+.vitrine{background:var(--card);border:2px dashed #a8a29e;border-radius:18px;padding:22px;text-align:center;box-shadow:var(--shadow)}
+.shelf{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:14px 0 8px}
+.trophy{width:110px}
+.trophy .cup{font-size:3rem;filter:grayscale(1);opacity:.28}
+.trophy small{display:block;color:var(--muted);font-weight:700;margin-top:4px}
+.trophy.real .cup{filter:none;opacity:1}
+.trophy.real small{color:var(--ink)}
+.dust{font-size:.9rem;color:var(--muted)}
+
+/* Timeline */
+.timeline{border-left:4px solid var(--ink);margin-left:8px;padding-left:22px;display:grid;gap:18px}
+.tl{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.tl:before{content:"";position:absolute;left:-31px;top:20px;width:14px;height:14px;background:var(--red);border:3px solid var(--bg);border-radius:50%}
+.tl b.year{font-family:Anton,sans-serif;font-size:1.3rem;color:var(--red)}
+.tl h3{margin:2px 0 4px;font-size:1.05rem}
+.tl p{margin:0;color:var(--muted)}
+
+/* Generator */
+.generator{background:var(--black);color:#fff;border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.generator h2{color:#fff}
+.generator .sub{color:#d6d3d1}
+.phrase{min-height:96px;background:#1c1917;border:1px solid #44403c;border-left:8px solid var(--red);border-radius:12px;padding:18px;font-size:clamp(1.15rem,3vw,1.5rem);font-weight:800;line-height:1.35;display:flex;align-items:center}
+.gen-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn-yellow{background:var(--yellow);color:#111}
+.btn-outline{background:transparent;color:#fff;border:2px solid #57534e}
+.count{color:#a8a29e;font-size:.88rem;margin-top:10px}
+
+/* Entregômetro + botão fugitivo */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 6px;font-size:1.15rem}
+.panel p{color:var(--muted);margin:0 0 14px}
+.meter{height:22px;background:var(--line);border-radius:999px;overflow:hidden}
+.meter-fill{height:100%;width:92%;background:repeating-linear-gradient(45deg,var(--red) 0 14px,var(--red-dark) 14px 28px);transition:width .5s}
+.meter-labels{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);font-weight:700;margin-top:6px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--red)}
+.arena{position:relative;height:190px;background:var(--bg);border:2px dashed #a8a29e;border-radius:14px;overflow:hidden}
+#runaway{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transition:left .18s,top .18s;white-space:nowrap}
+.caught{display:none;text-align:center;font-weight:900;color:var(--red);padding-top:10px}
+
+/* Checklist */
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checks li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 48px;position:relative;font-weight:600;box-shadow:var(--shadow)}
+.checks li:before{content:"✔";position:absolute;left:14px;top:12px;width:24px;height:24px;background:var(--red);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:.85rem;font-weight:900}
+.checks li span{color:var(--muted);font-weight:400;display:block;font-size:.92rem}
+
+/* Flyer mini */
+.flyer{margin-top:16px;background:var(--yellow);color:#111;border:3px solid #111;border-radius:16px;padding:20px;text-align:center;box-shadow:6px 6px 0 #111}
+.flyer .small{font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+.flyer .price{font-family:Anton,sans-serif;font-size:clamp(2.4rem,8vw,4rem);line-height:1;margin:6px 0}
+.flyer p{margin:0;font-weight:700}
+
+footer{margin-top:44px;background:var(--black);color:#d6d3d1;padding:26px 0 34px;text-align:center}
+footer strong{color:#fff}
+footer .star{color:#57534e;font-size:1.4rem}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,120px);background:#111;color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;box-shadow:var(--shadow);transition:transform .3s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge"><i></i> Zoação oficial • Rivalidade saudável</span>
+    <h1>Botafogo:<br><span class="outline">o time do</span><br><span class="red">QUASE</span> 🏆<span style="font-size:.35em;vertical-align:top;color:#a8a29e"> (quase)</span></h1>
+    <p class="lead">Uma página inteira dedicada aos <strong>quase campeões</strong>: lideram, empolgam, a torcida acredita… e aí acontece <em>aquela</em> coisa que só acontece com o Botafogo.</p>
+    <div class="hero-cta">
+      <a class="btn btn-red" href="#gerador">🎲 Gerar uma zoação nova</a>
+      <a class="btn btn-ghost" href="#museu">Ver o museu de taças</a>
+    </div>
+    <p class="hero-note">★ Estrela Solitária: solitária <em>mesmo</em> — passou 29 anos esperando companhia na vitrine.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- NÚMEROS -->
+  <div class="stats" aria-label="Números da zoação">
+    <div class="stat"><b>29 anos</b><span>de jejum de título grande: de 1995 até a taça finalmente aparecer em 2024</span></div>
+    <div class="stat"><b>13 pts</b><span>de vantagem na liderança do Brasileirão 2023… que evaporaram na reta final</span></div>
+    <div class="stat"><b>1 ★</b><span>estrela no escudo. Uma. Solitária não é apelido, é descrição</span></div>
+    <div class="stat"><b id="counter">0</b><span>zoações geradas nesta página — e contando, igual à fila de “ano que vem vai”</span></div>
+  </div>
+
+  <!-- MUSEU -->
+  <section id="museu">
+    <div class="kicker">Turismo esportivo</div>
+    <h2>🏺 Museu de Taças do Botafogo</h2>
+    <p class="sub">Visitação rápida garantida: em 2 minutos você vê tudo. Traga um pano — não pra limpar a camisa, pra tirar a poeira da prateleira.</p>
+    <div class="vitrine">
+      <div class="shelf">
+        <div class="trophy"><div class="cup">🏆</div><small>Brasileirão 1968<br>(Taça Brasil)</small></div>
+        <div class="trophy"><div class="cup">🏆</div><small>Brasileirão 1995<br>o Túlio Maravilha</small></div>
+        <div class="trophy"><div class="cup">🕸️</div><small>1996 – 2023<br>teia de aranha oficial</small></div>
+        <div class="trophy real"><div class="cup">🏆</div><small>Libertadores + Brasileirão 2024<br>finalmente! 🎉</small></div>
+      </div>
+      <p class="dust">⚠️ Em 2024 eles ganharam — a gente admite. Foram só <strong>29 anos</strong> de espera. Quem espera, às vezes alcança. Às vezes.</p>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section>
+    <div class="kicker">Linha do tempo</div>
+    <h2>📜 A saga do “agora vai!”</h2>
+    <p class="sub">Todo ano tem um momento em que o botafoguense fala “esse ano é nosso”. E todo ano a história guarda a continuação.</p>
+    <div class="timeline">
+      <div class="tl"><b class="year">1995</b><h3>O último grito (por muito tempo)</h3><p>Brasileirão com Túlio Maravilha. A torcida nem imaginava que ia virar peça de museu por quase três décadas.</p></div>
+      <div class="tl"><b class="year">2007</b><h3>O time que encantou… e ficou no quase</h3><p>Futebol bonito, Cuca, Dodô — e a temporada termina do jeito clássico: “jogou como nunca, perdeu como sempre”.</p></div>
+      <div class="tl"><b class="year">2023</b><h3>A maior entrega da história 🚨</h3><p>Liderança com 13 pontos de vantagem, turno histórico… e o título foi parar em outro lugar. Nasceu a frase: <strong>“tem coisas que só acontecem com o Botafogo.”</strong></p></div>
+      <div class="tl"><b class="year">2024</b><h3>O impossível aconteceu (a gente viu, ninguém acredita)</h3><p>Libertadores e Brasileirão no mesmo ano. A zoação entrou em luto por 5 minutos — depois lembrou dos 29 anos anteriores e voltou ao trabalho. 😌</p></div>
+    </div>
+  </section>
+
+  <!-- GERADOR -->
+  <section id="gerador">
+    <div class="generator">
+      <div class="kicker" style="color:var(--yellow)">Interativo</div>
+      <h2>🎲 Gerador de Zoação</h2>
+      <p class="sub">Aperte o botão e receba uma zoação novinha, pronta pra mandar no grupo da família (aquele primo botafoguense merece).</p>
+      <div class="phrase" id="phrase">Aperte o botão abaixo e receba sua zoação oficial…</div>
+      <div class="gen-actions">
+        <button class="btn btn-yellow" id="btnGen" type="button">🎲 Zoar agora!</button>
+        <button class="btn btn-outline" id="btnCopy" type="button">📋 Copiar pra mandar no grupo</button>
+      </div>
+      <p class="count" id="genCount">Nenhuma zoação gerada ainda. O Botafogo também demorou pra começar: 29 anos.</p>
+    </div>
+  </section>
+
+  <!-- ENTREGÔMETRO + BOTÃO -->
+  <section>
+    <div class="kicker">Ciência exata</div>
+    <h2>🔬 Laboratório do Quase</h2>
+    <p class="sub">Dois experimentos comprovados em laboratório (o laboratório é qualquer boteco do Rio).</p>
+    <div class="grid2">
+      <div class="panel">
+        <h3>📉 Entregômetro 2023</h3>
+        <p>Arraste e veja em que rodada a confiança do botafoguense estava. Spoiler: no fim, o medidor quebra.</p>
+        <input type="range" id="round" min="19" max="38" value="19" aria-label="Rodada do campeonato">
+        <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+        <div class="meter-labels"><span id="roundLabel">Rodada 19 • Líder folgado 😎</span><span id="meterPct">100% “já é campeão”</span></div>
+      </div>
+      <div class="panel">
+        <h3>🏃 Botão “Botafogo Campeão”</h3>
+        <p>Tente clicar no botão. Ele se comporta igual ao título em ano de Botafogo favorito: foge na reta final.</p>
+        <div class="arena" id="arena">
+          <button class="btn btn-red" id="runaway" type="button">🏆 Botafogo Campeão!</button>
+        </div>
+        <p class="caught" id="caught">😱 VOCÊ CONSEGUIU! Foi mais rápido que 2024 inteiro. Print e manda no grupo!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section>
+    <div class="kicker">Diagnóstico</div>
+    <h2>🩺 Você conhece um botafoguense se…</h2>
+    <p class="sub">Se a pessoa marcar 3 ou mais itens, não é fase: é torcedor do Botafogo.</p>
+    <ul class="checks">
+      <li>Ele fala “ano que vem é nosso” desde 1996 <span>E fala com uma convicção que preocupa a família.</span></li>
+      <li>Ele tem medo do segundo turno <span>Liderar no primeiro turno, pra ele, é só o trailer do filme de terror.</span></li>
+      <li>Ele comemora contratação como título <span>“Esse reforço muda tudo!” — muda: muda o nome na camisa da decepção.</span></li>
+      <li>Ele diz “tem coisas que só acontecem com o Botafogo” <span>E o pior: ele tem razão. A frase é deles, patenteada pela prática.</span></li>
+      <li>Ele defende 2024 em toda discussão <span>Com razão! Mas um ano bom não apaga 29 de “quase”. A gente contou. Duas vezes.</span></li>
+    </ul>
+
+    <div class="flyer">
+      <div class="small">📢 Oferta relâmpago • Queima de estoque</div>
+      <div class="price">CAMISA DO BOTAFOGO<br>R$ 5,00</div>
+      <p>Para pano de chão 🧹 — promoção válida enquanto durar o estoque (e a paciência da torcida).</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="star">★</div>
+    <p><strong>Página feita na zoação, entre rivais.</strong><br>
+    Botafogo: campeão de 2024, eterno campeão do “quase” de 1996 a 2023.<br>
+    Quarta tem festa do título no Maracanã… e não é do Botafogo. 🔴⚫</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  // Ticker
+  var jokes = "TEM COISAS QUE SÓ ACONTECEM COM O BOTAFOGO ★ 29 ANOS DE 'ANO QUE VEM VAI' ★ LIDEROU, EMPOLGOU, ENTREGOU ★ ESTRELA SOLITÁRIA PROCURA COMPANHIA ★ 13 PONTOS DE VANTAGEM NÃO FORAM SUFICIENTES ★ ";
+  document.getElementById('ticker').textContent = jokes + jokes;
+
+  // Gerador de zoação
+  var phrases = [
+    "Botafogo liderando o campeonato é igual Wi-Fi de estádio: no começo conecta todo mundo, na hora que importa… cai. 📶",
+    "O Botafogo não perde título: ele faz a gentileza de entregar com 13 pontos de vantagem. 🎁",
+    "A estrela do Botafogo é solitária porque as taças tinham medo de compromisso: 29 anos sem aparecer. ⭐",
+    "Botafoguense não tem calendário, tem ciclo: empolga em maio, sofre em novembro, promete em janeiro. 🔄",
+    "“Esse ano vai!” — frase dita pelo botafoguense em 1996, 1997, 1998… até 2023. Em 2024 foi por pena do universo. 😌",
+    "O segundo turno pro Botafogo é igual sexta-feira 13: ele sabe que vem, mas sempre se assusta. 😱",
+    "Botafogo em final é igual prova de matemática: ele estudou, sabia tudo… e errou na última questão. ✏️",
+    "A torcida do Botafogo é a mais fiel do Brasil: aguentou 29 anos de “quase”. Isso não é torcida, é casamento. 💍",
+    "Se o Botafogo fosse um aplicativo, a avaliação seria: “ótimo no começo, trava no final”. ⭐⭐☆☆☆",
+    "2023 ensinou uma lição pro futebol: não existe título ganho… existe Botafogo na liderança. 📉",
+    "O museu do Botafogo tinha tanto espaço livre que em 2024 precisaram desempacotar a taça com manual de instruções. 🏺",
+    "Botafoguense comemora empate fora de casa como título. Depois de 29 anos, a gente até entende. 🤝"
+  ];
+  var idx = -1, count = 0, last = "";
+  var phraseEl = document.getElementById('phrase');
+  var countEl = document.getElementById('genCount');
+  var statEl = document.getElementById('counter');
+  var toast = document.getElementById('toast');
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+  document.getElementById('btnGen').addEventListener('click', function(){
+    var next;
+    do { next = Math.floor(Math.random()*phrases.length); } while(next === idx);
+    idx = next; last = phrases[idx];
+    phraseEl.textContent = last;
+    count++; statEl.textContent = count;
+    countEl.textContent = count + (count === 1 ? " zoação gerada." : " zoações geradas.") + " O primo botafoguense já está digitando a resposta…";
+  });
+  document.getElementById('btnCopy').addEventListener('click', function(){
+    if(!last){ showToast("Gere uma zoação primeiro! 🎲"); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(last).then(function(){ showToast("Copiado! Agora manda no grupo 📲"); }, function(){ showToast("Não deu pra copiar aqui — selecione o texto manualmente."); });
+    } else { showToast("Selecione o texto da zoação e copie manualmente."); }
+  });
+
+  // Entregômetro
+  var round = document.getElementById('round');
+  var fill = document.getElementById('meterFill');
+  var rLabel = document.getElementById('roundLabel');
+  var pct = document.getElementById('meterPct');
+  function mood(r){
+    if(r <= 24) return "Líder folgado 😎";
+    if(r <= 29) return "Ainda líder… mas suando 🥵";
+    if(r <= 33) return "A torcida já abriu a planilha do medo 📊";
+    if(r <= 36) return "“Tem coisas que só acontecem…” 😬";
+    return "Entregou. O título foi embora 🛫";
+  }
+  function updateMeter(){
+    var r = parseInt(round.value, 10);
+    var conf = Math.max(2, Math.round(100 - (r - 19) * 5.2));
+    fill.style.width = conf + "%";
+    rLabel.textContent = "Rodada " + r + " • " + mood(r);
+    pct.textContent = conf + "% “já é campeão”";
+  }
+  round.addEventListener('input', updateMeter);
+  updateMeter();
+
+  // Botão fugitivo
+  var btn = document.getElementById('runaway');
+  var arena = document.getElementById('arena');
+  var tries = 0;
+  function flee(){
+    tries++;
+    var maxX = arena.clientWidth - btn.offsetWidth - 8;
+    var maxY = arena.clientHeight - btn.offsetHeight - 8;
+    var x = 4 + Math.random() * Math.max(10, maxX);
+    var y = 4 + Math.random() * Math.max(10, maxY);
+    btn.style.left = x + "px"; btn.style.top = y + "px"; btn.style.transform = "none";
+    if(tries === 5) btn.textContent = "🏆 Quase! Igual eles…";
+    if(tries === 10) btn.textContent = "🏆 Tá difícil, né? Bem-vindo a 2023";
+  }
+  btn.addEventListener('pointerenter', flee);
+  btn.addEventListener('touchstart', function(e){ if(tries < 14){ e.preventDefault(); flee(); } }, {passive:false});
+  btn.addEventListener('click', function(){
+    document.getElementById('caught').style.display = "block";
+    btn.textContent = "🏆 CAMPEÃO (raridade)";
+    showToast("Você pegou o título! Levou só " + (tries+1) + " tentativas — menos que 29 anos. 😂");
+  });
+})();
+</script>
+</body>
+</html>
